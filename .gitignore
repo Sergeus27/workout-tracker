@@ -1,0 +1,21 @@
+# .gitignore
+# Binaries
+/workout-bot
+*.exe
+
+# Docker
+.dockerignore
+
+# Local env
+.env
+
+# Logs
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
