@@ -1,0 +1,105 @@
+✅ Рекомендуемый первый шаг:
+Создать репозиторий и реализовать минимальный Telegram-бот, который принимает одно сообщение вида /log bench 5x10 60kg и сохраняет его в PostgreSQL через простую структуру данных. 
+
+Это даёт:
+
+Рабочий end-to-end сценарий (ввод → обработка → сохранение)
+Возможность сразу применить Docker + docker-compose
+Базу для последующего расширения модели и API
+Демонстрацию production-мышлению: структурированное логирование, обработка ошибок, конфигурация через env
+
+🔧 Конкретные подшаги (итерация 0.1):
+1. Создайте репозиторий на GitHub
+Например: github.com/Sergeus27/workout-tracker
+Клонируйте его в C:\Content\GO\workout-tracker
+2. Инициализируйте Go-модуль
+cd C:\Content\GO\workout-tracker
+go mod init workout-tracker
+3. Создайте docker-compose.yml
+Включите:
+postgres (с volume для данных)
+ваше Go-приложение (пока без сборки, просто placeholder)
+(опционально) adminer или pgadmin для отладки
+4. Определите минимальную доменную модель (в коде, не в БД пока):
+type WorkoutEntry struct {
+    UserID    int64     // Telegram user ID
+    Timestamp time.Time
+    Exercise  string    // e.g. "bench"
+    Sets      int       // e.g. 5
+    Reps      int       // e.g. 10
+    WeightKg  float64   // e.g. 60.0
+}
+5. Реализуйте Telegram-бота с обработкой одного командного формата
+Пример сообщения:
+/log bench 5x10 60kg
+Парсинг — простой сплит по пробелам (на первом этапе без NLP/голоса).
+6. Подключите PostgreSQL и сохраните запись
+Используйте pgx или database/sql + pq.
+Пока без миграций — создайте таблицу вручную через psql или adminer:
+CREATE TABLE workout_entries (
+    id SERIAL PRIMARY KEY,
+    user_id BIGINT NOT NULL,
+    timestamp TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    exercise TEXT NOT NULL,
+    sets INT NOT NULL,
+    reps INT NOT NULL,
+    weight_kg DOUBLE PRECISION
+);
+7. Добавьте структурированное логирование (slog/zap)
+Логируйте: запуск бота, получение сообщения, успешное сохранение, ошибки парсинга/БД.
+8. Запустите через docker-compose up --build
+Убедитесь, что бот работает и сохраняет данные.
+
+
+Актуальный план
+✅ Рекомендуемый первый шаг:
+Создать репозиторий и реализовать минимальный Telegram-бот, который принимает одно сообщение вида /log bench 5x10 60kg и сохраняет его в PostgreSQL через простую структуру данных. 
+
+Это даёт:
+
+Рабочий end-to-end сценарий (ввод → обработка → сохранение)
+Возможность сразу применить Docker + docker-compose
+Базу для последующего расширения модели и API
+Демонстрацию production-мышлению: структурированное логирование, обработка ошибок, конфигурация через env
+
+🔧 Конкретные подшаги (итерация 0.1):
+1. Создайте репозиторий на GitHub
+Например: github.com/Sergeus27/workout-tracker
+Клонируйте его в C:\Content\GO\workout-tracker
+2. Инициализируйте Go-модуль
+cd C:\Content\GO\workout-tracker
+go mod init workout-tracker
+3. Создайте docker-compose.yml
+Включите:
+postgres (с volume для данных)
+ваше Go-приложение (пока без сборки, просто placeholder)
+(опционально) adminer или pgadmin для отладки
+4. Определите минимальную доменную модель (в коде, не в БД пока):
+type WorkoutEntry struct {
+    UserID    int64     // Telegram user ID
+    Timestamp time.Time
+    Exercise  string    // e.g. "bench"
+    Sets      int       // e.g. 5
+    Reps      int       // e.g. 10
+    WeightKg  float64   // e.g. 60.0
+}
+5. Реализуйте Telegram-бота с обработкой одного командного формата
+Пример сообщения:
+/log bench 5x10 60kg
+Парсинг — простой сплит по пробелам (на первом этапе без NLP/голоса).
+6. Подключите PostgreSQL и сохраните запись
+Используйте pgx или database/sql + pq.
+Пока без миграций — создайте таблицу вручную через psql или adminer:
+CREATE TABLE workout_entries (
+    id SERIAL PRIMARY KEY,
+    user_id BIGINT NOT NULL,
+    timestamp TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    exercise TEXT NOT NULL,
+    sets INT NOT NULL,
+    reps INT NOT NULL,
+    weight_kg DOUBLE PRECISION
+);
+7. Добавьте структурированное логирование (slog/zap)
+Логируйте: запуск бота, получение сообщения, успешное сохранение, ошибки парсинга/БД.
+8. Запустите через docker-compose up --build
+Убедитесь, что бот работает и сохраняет данные.
